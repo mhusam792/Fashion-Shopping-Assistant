@@ -4,7 +4,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
-from src.data_preprocessing.active_product import is_active_product
+from src.data_preprocessing.active_product import (
+    compare_url_name_color,
+    is_active_product,
+)
 from src.data_preprocessing.data_cleaning import (
     drop_empty_rows,
     drop_duplicate_rows,
@@ -88,12 +91,18 @@ def main():
                 executor.map(is_active_product, df_cleaned["url"])
             )
 
+        # Getting all valid products that matchs it's url with (name & color)
+        url_comparison_results = df.apply(compare_url_name_color, axis=1)
+        url_comparison_results = pd.json_normalize(url_comparison_results)
+
+        validated_urls = pd.concat([df, url_comparison_results], axis=1)
+
     else:
         print("⏭️  Skipping URL validation.")
 
     # ---------------- Save output ----------------
     save_cleaned_data(
-        df=df_cleaned,
+        df=validated_urls,
         path=cleaned_data_path,
     )
 
