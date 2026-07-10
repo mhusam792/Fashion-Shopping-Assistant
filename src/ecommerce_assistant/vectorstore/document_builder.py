@@ -13,10 +13,17 @@ def clean_text(text: str) -> str:
     if not text:
         return ""
 
+    # Remove Product Code
+    text = re.sub(
+        r"Product\s*Code:\s*\d+",
+        "",
+        text,
+        flags=re.IGNORECASE,
+    )
+
     # Remove extra spaces
     text = re.sub(r"\s+", " ", text).strip()
 
-    # Add line breaks before common feature words
     keywords = [
         "Low-key",
         "Notch",
@@ -38,7 +45,6 @@ def clean_text(text: str) -> str:
         "Plain",
         "Stretch",
         "Main:",
-        "Product Code:",
     ]
 
     for keyword in keywords:
@@ -48,7 +54,6 @@ def clean_text(text: str) -> str:
             text,
             flags=re.IGNORECASE,
         )
-        text = re.sub(r"Product Code:\s*\d+", "", text, flags=re.IGNORECASE)
 
     return text.strip()
 
@@ -88,16 +93,25 @@ Description:
 {format_description(row["description"])}
 """.strip()
 
-    global_sizes = row["available_global_sizes"] # -> Need to change when using pgvector instead of chromadb
-    uk_sized = row['available_uk_sizes'] # -> Need to change when using pgvector instead of chromadb
+    global_sizes = row[
+        "available_global_sizes"
+    ]  # -> Need to change when using pgvector instead of chromadb
+    uk_sized = row[
+        "available_uk_sizes"
+    ]  # -> Need to change when using pgvector instead of chromadb
     metadata = {
         "sku": row["sku"],
         "color": row["color"],
         "price_value": row["price_value"],
         "is_active": bool(row["is_active"]),
         "is_valid": bool(row["is_valid"]),
-        "available_global_sizes": global_sizes if global_sizes else None, # -> Need to change when using pgvector instead of chromadb
-        "available_uk_sizes": uk_sized if uk_sized else None, # -> Need to change when using pgvector instead of chromadb
+        "available_global_sizes": (
+            global_sizes if global_sizes else None
+        ),  # -> Need to change when using pgvector instead of chromadb
+        "available_uk_sizes": (
+            uk_sized if uk_sized else None
+        ),  # -> Need to change when using pgvector instead of chromadb
+        "product_code": row["product_code"],
     }
 
     return Document(
@@ -112,4 +126,3 @@ def build_documents(df: pd.DataFrame) -> list[Document]:
     """
 
     return [build_document(row) for _, row in df.iterrows()]
-
