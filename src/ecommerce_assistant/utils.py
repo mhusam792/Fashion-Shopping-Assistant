@@ -1,28 +1,31 @@
+from pathlib import Path
+from typing import Literal
+
 import pandas as pd
-import ast
+
+import yaml
 
 
-def load_products(csv_path: str) -> pd.DataFrame:
-    """
-    Load the curated products dataset.
-    """
+def load_dataset(
+    path: str | Path,
+    data_file_type: Literal["csv", "pkl"] = "pkl",
+) -> pd.DataFrame | ValueError:
 
-    df = pd.read_csv(csv_path)
-    df.drop_duplicates(inplace=True)
+    path = Path(path)
 
-    # Restore list columns
-    list_columns = [
-        "available_global_sizes",
-        "available_uk_sizes",
-        "images",
-    ]
+    if data_file_type == "csv":
+        print("Loading CSV...")
+        return pd.read_csv(path)
 
-    for column in list_columns:
-        df[column] = df[column].apply(ast.literal_eval)
-        # if column == "images":
-        #     continue
-        # df[column] = df[column].apply(lambda x: ", ".join(x))
-    # SKU should always be a string
-    df["sku"] = df["sku"].astype(str)
+    if data_file_type == "pkl":
+        print("Loading Pickle...")
+        return pd.read_pickle(path)
 
-    return df
+    raise ValueError(f"Unsupported file type: {data_file_type}")
+
+
+def load_config(path: str | Path) -> dict:
+    path = Path(path)
+
+    with path.open("r", encoding="utf-8") as f:
+        return yaml.safe_load(f)

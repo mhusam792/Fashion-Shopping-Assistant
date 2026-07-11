@@ -1,9 +1,10 @@
-from src.ecommerce_assistant.utils import load_products
+from src.ecommerce_assistant.utils import load_dataset
 from src.ecommerce_assistant.vectorstore.chroma_db import (
     load_vector_store,
     reset_vector_database,
 )
-from src.ecommerce_assistant.vectorstore.document_builder import build_documents
+from src.ecommerce_assistant.vectorstore.prefect.tasks import build_documents
+from src.ecommerce_assistant.vectorstore.chroma_db import generate_embeddings
 
 
 def build_vector_database(
@@ -12,33 +13,15 @@ def build_vector_database(
     """
     Build the Chroma vector database.
     """
-    from tqdm import tqdm
+    df = load_dataset(path=csv_path, data_file_type="pkl")
 
-    print("Loading products...")
-
-    df = load_products(csv_path)
-
-    # Selecting just valid products
-    valid_products_df = df[df.is_valid & df.is_active]
-    valid_products_df.drop_duplicates(subset="sku", inplace=True)
-
-    print(f"{len(valid_products_df)} products loaded.")
-
-    print("Building LangChain Documents...")
-
-    documents = build_documents(valid_products_df)
-
-    print(f"{len(documents)} documents created.")
+    documents = build_documents(df)
 
     if overwrite:
         reset_vector_database()
 
     vector_store = load_vector_store()
 
-    print("Generating embeddings...")
-    for i in tqdm(range(0, len(documents), batch_size)):
-        batch = documents[i : i + batch_size]
-        vector_store.add_documents(batch)
-
-    print("Vector database created successfully.")
-    print(f"Total documents: {vector_store._collection.count()}")
+    generate_embeddings(
+        vectore_db=vector_store, documents=documents, batch_size=batch_size
+    )

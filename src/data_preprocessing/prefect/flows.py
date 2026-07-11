@@ -1,5 +1,11 @@
 from prefect import flow
-from src.data_preprocessing.data_cleaning_tasks import (
+
+from src.data_preprocessing.etl.extract import (
+    load_dataset,
+)
+from src.data_preprocessing.etl.config import load_config
+from src.data_preprocessing.etl.load import save_dataset
+from src.data_preprocessing.prefect.tasks import (
     drop_empty_rows,
     drop_duplicate_rows,
     convert_sku_to_str,
@@ -8,13 +14,10 @@ from src.data_preprocessing.data_cleaning_tasks import (
     parse_images_column,
     extract_sizes,
     add_product_code,
-)
-from src.data_preprocessing.active_product import (
     validate_active_products,
     validate_url_name_and_color,
     extracting_valid_products,
 )
-from src.data_preprocessing.utils import load_config, load_dataset, save_cleaned_data
 
 from typing import Optional, Literal
 from pathlib import Path
@@ -35,7 +38,7 @@ def preprocess_data(
     data_path = data_file_path or config["DATA_PATH"]
     cleaned_data_path = output_path or config["CLEANED_DATA_PATH"]
 
-    df = load_dataset(path=data_path, data_file_type=read_data_file_type).head(10)
+    df = load_dataset(path=data_path, data_file_type=read_data_file_type)
 
     df = drop_empty_rows(df)
 
@@ -65,4 +68,4 @@ def preprocess_data(
     else:
         print("⏭️  Skipping URL validation.")
 
-    save_cleaned_data(df, cleaned_data_path, data_file_type=save_data_file_type)
+    save_dataset(df, cleaned_data_path, data_file_type=save_data_file_type)

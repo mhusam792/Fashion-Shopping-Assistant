@@ -3,11 +3,23 @@ from langchain_chroma import Chroma
 
 from src.ecommerce_assistant.vectorstore.chroma_db import load_vector_store
 
+# from src.ecommerce_assistant.utils import load_config
+
+# config = load_config(path="src/ecommerce_assistant/configs/config.yml")
+
+PERSIST_DIRECTORY = "../../data/vector_db"
+EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+DEVICE = "cuda"
+
 
 class ProductRetriever:
 
     def __init__(self):
-        self.vector_store: Chroma = load_vector_store()
+        self.vector_store: Chroma = load_vector_store(
+            persist_directory=PERSIST_DIRECTORY,
+            model=EMBEDDING_MODEL,
+            device=DEVICE,
+        )
 
     def retrieve(
         self,

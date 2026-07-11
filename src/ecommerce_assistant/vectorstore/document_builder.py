@@ -100,7 +100,6 @@ Description:
         "available_uk_sizes"
     ]  # -> Need to change when using pgvector instead of chromadb
     metadata = {
-        "sku": row["sku"],
         "color": row["color"],
         "price_value": row["price_value"],
         "is_active": bool(row["is_active"]),
@@ -118,11 +117,3 @@ Description:
         page_content=page_content,
         metadata=metadata,
     )
-
-
-def build_documents(df: pd.DataFrame) -> list[Document]:
-    """
-    Convert the entire dataframe into LangChain Documents.
-    """
-
-    return [build_document(row) for _, row in df.iterrows()]

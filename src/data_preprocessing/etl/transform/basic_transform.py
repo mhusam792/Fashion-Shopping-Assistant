@@ -3,18 +3,6 @@ import ast
 
 import pandas as pd
 
-from prefect import task
-
-
-@task
-def drop_empty_rows(df):
-    return df.dropna(how="all")
-
-
-@task
-def drop_duplicate_rows(df):
-    return df.drop_duplicates()
-
 
 def parse_price(price):
     """
@@ -39,25 +27,6 @@ def parse_price(price):
     return price_type, price_value
 
 
-@task
-def add_price_columns(df):
-    df = df.copy()
-    df[["price_type", "price_value"]] = df["price"].apply(parse_price).apply(pd.Series)
-    return df
-
-
-@task
-def convert_sku_to_str(df):
-    df = df.copy()
-    df["sku"] = df["sku"].astype("Int64").astype(str)
-    return df
-
-
-@task
-def drop_category(df):
-    return df.drop(columns=["category"], errors="ignore")
-
-
 def parse_images(images):
     """
     Convert string representation of a list into
@@ -72,13 +41,6 @@ def parse_images(images):
 
     # Remove duplicates while preserving order
     return list(dict.fromkeys(images))
-
-
-@task
-def parse_images_column(df):
-    df = df.copy()
-    df["images"] = df["images"].apply(parse_images)
-    return df
 
 
 def normalize_sizes(size_text: str) -> dict:
@@ -150,16 +112,6 @@ def normalize_sizes(size_text: str) -> dict:
     }
 
 
-@task
-def extract_sizes(df):
-
-    sizes = df["size"].apply(normalize_sizes)
-
-    sizes = pd.json_normalize(sizes)
-
-    return pd.concat([df, sizes], axis=1)
-
-
 def extract_product_code(text: str) -> str | None:
     """
     Extract the ASOS product code from the description.
@@ -180,9 +132,3 @@ def extract_product_code(text: str) -> str | None:
     )
 
     return match.group(1) if match else None
-
-
-@task
-def add_product_code(df):
-    df["product_code"] = df.description.apply(extract_product_code)
-    return df

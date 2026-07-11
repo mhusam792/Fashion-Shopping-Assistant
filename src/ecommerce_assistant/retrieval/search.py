@@ -2,7 +2,7 @@ from typing import Optional
 
 import pandas as pd
 
-from src.ecommerce_assistant.utils import load_products
+from src.ecommerce_assistant.utils import load_dataset
 from src.ecommerce_assistant.vectorstore.retriever import ProductRetriever
 
 
@@ -26,8 +26,8 @@ class ProductSearch:
         Return DataFrame
     """
 
-    def __init__(self, csv_path: str):
-        self.df = load_products(csv_path)
+    def __init__(self, data_path: str):
+        self.df = load_dataset(data_path)
         self.retriever = ProductRetriever()
 
     def _build_metadata_filter(

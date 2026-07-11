@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from src.data_preprocessing.data_cleaning_flow import preprocess_data
+from src.data_preprocessing.prefect.flows import preprocess_data
 
 
 def parse_args():

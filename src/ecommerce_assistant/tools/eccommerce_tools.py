@@ -5,9 +5,9 @@ from langchain_core.tools import tool
 
 from src.ecommerce_assistant.retrieval.search import ProductSearch
 
-DATA_PATH = "../data/processed/products_asos_curated_v2.csv"
+DATA_PATH = "../data/processed/final_curated_data.pkl"
 
-search_engine = ProductSearch(DATA_PATH)
+search_engine = ProductSearch(data_path=DATA_PATH)
 
 
 @tool
@@ -43,22 +43,22 @@ def search_products(
 
 
 @tool
-def get_product_details(sku: str):
+def get_product_details(product_code: str):
     """
     Retrieve complete information for a specific product.
 
-    Looks up a product using its SKU and returns all available
+    Looks up a product using its product_code and returns all available
     attributes stored in the catalog.
 
     Args:
-        sku: Unique product SKU.
+        product_code: Unique product product_code.
 
     Returns:
         dict: Product information including name, description,
             sizes, price, color, images, and product URL.
     """
 
-    product = search_engine.df[search_engine.df["sku"] == str(sku)]
+    product = search_engine.df[search_engine.df["product_code"] == str(product_code)]
 
     if product.empty:
         return {"error": "Product not found."}
@@ -68,8 +68,8 @@ def get_product_details(sku: str):
 
 @tool
 def compare_products(
-    sku_1: str,
-    sku_2: str,
+    product_code_1: str,
+    product_code_2: str,
 ):
     """
     Compare two products side by side.
@@ -78,27 +78,31 @@ def compare_products(
     that can help customers make a purchasing decision.
 
     Args:
-        sku_1: SKU of the first product.
-        sku_2: SKU of the second product.
+        product_code_1: product_code of the first product.
+        product_code_2: product_code of the second product.
 
     Returns:
         List[dict]: Comparison data for both products including
             name, color, price, available sizes, and URL.
     """
 
-    products = search_engine.df[search_engine.df["sku"].isin([str(sku_1), str(sku_2)])]
+    products = search_engine.df[
+        search_engine.df["product_code"].isin(
+            [str(product_code_1), str(product_code_2)]
+        )
+    ]
 
     if len(products) != 2:
         return {"error": "One or both products were not found."}
 
     columns = [
-        "sku",
         "name",
         "price_value",
         "color",
         "available_uk_sizes",
         "available_global_sizes",
         "url",
+        "product_code",
     ]
 
     return products[columns].to_dict("records")
