@@ -112,7 +112,7 @@ def normalize_sizes(size_text: str) -> dict:
     }
 
 
-def extract_product_code(text: str) -> str | None:
+def extract_product_code(text: str | None) -> str | None:
     """
     Extract the ASOS product code from the description.
 
@@ -122,8 +122,11 @@ def extract_product_code(text: str) -> str | None:
     Returns:
         Product code if found, otherwise None.
     """
-    if not text:
+
+    if pd.isna(text):
         return None
+
+    text = str(text)
 
     match = re.search(
         r"Product\s*Code:\s*(\d+)",

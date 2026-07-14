@@ -1,6 +1,8 @@
 from prefect import task
 import pandas as pd
 
+from src.data_preprocessing.etl.load import load_dataframe_to_postgres
+
 from concurrent.futures import ThreadPoolExecutor
 
 from src.data_preprocessing.etl.transform.basic_transform import (
@@ -83,6 +85,7 @@ def extracting_valid_products(df: pd.DataFrame) -> pd.DataFrame:
     df = df[(df.is_valid) & (df.is_active)]
     df = df.drop_duplicates()
     df = df.drop_duplicates(subset="sku", inplace=True)
+    return df
 
 
 @task
@@ -92,3 +95,14 @@ def validate_active_products(df: pd.DataFrame, workers) -> pd.DataFrame:
     with ThreadPoolExecutor(max_workers=workers) as executor:
         df["is_active"] = list(executor.map(is_active_product, df["url"]))
         return df
+
+
+@task
+def load_df_to_postgres(
+    df: pd.DataFrame,
+    batch_size: int = 1000,
+) -> None:
+    load_dataframe_to_postgres(
+        df=df,
+        batch_size=batch_size,
+    )

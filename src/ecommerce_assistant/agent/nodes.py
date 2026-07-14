@@ -1,18 +1,14 @@
+# nodes.py
 from langchain_core.messages import SystemMessage
 from langchain_ollama import ChatOllama
 
 from src.ecommerce_assistant.agent.prompts import SYSTEM_PROMPT
 from src.ecommerce_assistant.agent.state import AgentState
-from src.ecommerce_assistant.tools.eccommerce_tools import (
-    compare_products,
-    get_product_details,
-    search_products,
-)
+from src.ecommerce_assistant.tools.eccommerce_tools import search_products
+
 
 TOOLS = [
     search_products,
-    get_product_details,
-    compare_products,
 ]
 
 MODELS = ["phi4-mini:latest", "qwen3:1.7b", "llama3.1:8b", "qwen3:8b"]

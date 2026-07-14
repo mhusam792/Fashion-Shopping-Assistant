@@ -3,6 +3,12 @@ from typing import Literal
 
 import pandas as pd
 
+from src.database.init_db import init_db
+from src.database.session import engine
+from src.database.models import Product
+
+from sqlmodel import Session
+
 
 def save_dataset(
     df: pd.DataFrame,
@@ -22,3 +28,32 @@ def save_dataset(
 
     else:
         raise ValueError(f"Unsupported file type: {data_file_type}")
+
+
+def load_dataframe_to_postgres(
+    df: pd.DataFrame,
+    batch_size: int = 1000,
+) -> None:
+    """
+    Load a pandas DataFrame into the products table using SQLModel.
+
+    Args:
+        df: DataFrame containing product data.
+        batch_size: Number of rows inserted per transaction.
+    """
+
+    init_db()
+
+    records = df.to_dict(orient="records")
+
+    with Session(engine) as session:
+        for start in range(0, len(records), batch_size):
+            batch = [
+                Product.model_validate(record)
+                for record in records[start : start + batch_size]
+            ]
+
+            session.add_all(batch)
+            session.commit()
+
+            print(f"Inserted {start + len(batch):,}/{len(records):,} rows")

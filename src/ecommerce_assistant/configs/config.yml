@@ -3,3 +3,4 @@ PERSIST_DIRECTORY: "../../data/vector_db"
 
 DEVICE: "cuda"  # cpu
 EMBEDDING_MODEL: "BAAI/bge-small-en-v1.5"
+VECOTR_DIMENSION: 384

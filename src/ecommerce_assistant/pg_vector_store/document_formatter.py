@@ -1,8 +1,10 @@
+# document_builder.py
 import ast
 import re
 
 import pandas as pd
-from langchain_core.documents import Document
+
+from src.database.models import Product
 
 
 def clean_text(text: str) -> str:
@@ -80,40 +82,11 @@ def format_description(description: str) -> str:
     return "\n\n".join(sections)
 
 
-def build_document(row: pd.Series) -> Document:
-    """
-    Convert one product row into a LangChain Document.
-    """
-
-    page_content = f"""
+def build_document_text(product: Product) -> str:
+    return f"""
 Product Name:
-{row["name"]}
+{product.name}
 
 Description:
-{format_description(row["description"])}
+{format_description(product.description)}
 """.strip()
-
-    global_sizes = row[
-        "available_global_sizes"
-    ]  # -> Need to change when using pgvector instead of chromadb
-    uk_sized = row[
-        "available_uk_sizes"
-    ]  # -> Need to change when using pgvector instead of chromadb
-    metadata = {
-        "color": row["color"],
-        "price_value": row["price_value"],
-        "is_active": bool(row["is_active"]),
-        "is_valid": bool(row["is_valid"]),
-        "available_global_sizes": (
-            global_sizes if global_sizes else None
-        ),  # -> Need to change when using pgvector instead of chromadb
-        "available_uk_sizes": (
-            uk_sized if uk_sized else None
-        ),  # -> Need to change when using pgvector instead of chromadb
-        "product_code": row["product_code"],
-    }
-
-    return Document(
-        page_content=page_content,
-        metadata=metadata,
-    )

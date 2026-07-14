@@ -17,10 +17,17 @@ from src.data_preprocessing.prefect.tasks import (
     validate_active_products,
     validate_url_name_and_color,
     extracting_valid_products,
+    load_df_to_postgres,
 )
 
 from typing import Optional, Literal
 from pathlib import Path
+
+import os
+from dotenv import load_dotenv
+
+# ENV_FILE_PATH = "../../.env"
+load_dotenv()
 
 
 @flow
@@ -28,7 +35,7 @@ def preprocess_data(
     config_path: Path | str,
     data_file_path: Optional[Path | str],
     read_data_file_type: Literal["csv", "pkl"],
-    save_data_file_type: Literal["csv", "pkl"],
+    save_data_file_type: Literal["csv", "pkl", "sql"],
     output_path: Optional[Path | str] = None,
     workers: Optional[int] = 20,
     validate_urls: bool = False,
@@ -64,8 +71,13 @@ def preprocess_data(
         )
 
         df = validate_url_name_and_color(df)
+
         df = extracting_valid_products(df)
+
     else:
         print("⏭️  Skipping URL validation.")
 
-    save_dataset(df, cleaned_data_path, data_file_type=save_data_file_type)
+    if save_data_file_type in ["csv", "pkl"]:
+        save_dataset(df, cleaned_data_path, data_file_type=save_data_file_type)
+    else:
+        load_df_to_postgres(df=df, batch_size=1000)

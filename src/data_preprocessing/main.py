@@ -56,7 +56,7 @@ def parse_args():
         "--save-data-file-type",
         type=str,
         default=None,
-        choices=["csv", "pkl"],
+        choices=["csv", "pkl", "sql"],
         help=(
             "Input file type (overrides DATA_FILE_TYPE in config.yml). "
             "Supported values: csv, pkl"

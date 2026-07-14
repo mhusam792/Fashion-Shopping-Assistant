@@ -1,18 +1,13 @@
+# graph.py
 from langgraph.graph import StateGraph, START, END
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from src.ecommerce_assistant.agent.nodes import chatbot
 from src.ecommerce_assistant.agent.state import AgentState
-from src.ecommerce_assistant.tools.eccommerce_tools import (
-    compare_products,
-    get_product_details,
-    search_products,
-)
+from src.ecommerce_assistant.tools.eccommerce_tools import search_products
 
 tools = [
     search_products,
-    get_product_details,
-    compare_products,
 ]
 
 builder = StateGraph(AgentState)
