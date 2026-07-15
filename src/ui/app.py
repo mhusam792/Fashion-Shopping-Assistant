@@ -1,7 +1,7 @@
 import requests
 import gradio as gr
 
-API_URL = "http://127.0.0.1:8000/chat"
+API_URL = "http://api:8000/chat"
 
 
 def chat(message: str, history):

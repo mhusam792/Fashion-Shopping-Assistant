@@ -1,3 +1,4 @@
+# retriever.py
 from sqlmodel import Session, select
 
 from src.database.models import Product, ProductEmbedding

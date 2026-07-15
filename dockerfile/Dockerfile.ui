@@ -1,0 +1,9 @@
+FROM ecommerce-base:latest
+
+WORKDIR /app
+
+COPY . .
+
+EXPOSE 7860
+
+CMD ["python", "-m", "src.ui.app"]

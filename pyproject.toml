@@ -1,0 +1,62 @@
+[project]
+name = "ecommerce-assistant"
+version = "0.1.0"
+description = "AI Shopping Assistant powered by LangGraph and PGVector"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Mohamed Hussam" }
+]
+
+dependencies = [
+    # ==========================
+    # API
+    # ==========================
+    "fastapi>=0.116.0",
+    "uvicorn[standard]>=0.35.0",
+    "pydantic>=2.11.0",
+
+    # ==========================
+    # UI
+    # ==========================
+    "gradio>=6.0.0",
+
+    # ==========================
+    # AI
+    # ==========================
+    "langchain>=0.3.27",
+    "langchain-core>=0.3.75",
+    "langchain-ollama>=0.3.8",
+    "langchain-huggingface>=0.3.1",
+    "langgraph>=0.6.7",
+
+    # ==========================
+    # Database
+    # ==========================
+    "sqlmodel>=0.0.24",
+    "sqlalchemy>=2.0.43",
+    "psycopg[binary]>=3.2.10",
+    "pgvector>=0.4.1",
+
+    # ==========================
+    # Data
+    # ==========================
+    "pandas>=2.3.2",
+    "pyyaml>=6.0.2",
+    "python-dotenv>=1.1.1",
+    "requests>=2.32.5",
+    "beautifulsoup4>=4.13.5",
+    "tqdm>=4.67.1",
+
+    # ==========================
+    # ML
+    # ==========================
+    "sentence-transformers>=5.1.0",
+    "torch>=2.8.0",
+
+    # ==========================
+    # MLOps
+    # ==========================
+    "prefect>=3.4.18",
+    "mlflow>=3.3.2",
+]

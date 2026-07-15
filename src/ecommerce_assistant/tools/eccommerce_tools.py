@@ -9,6 +9,8 @@ from src.ecommerce_assistant.retrieval.service import ProductSearchService
 
 DEVICE = "cuda"  # cpu
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+
+
 session = Session(engine)
 
 retriever = PGVectorRetriever(

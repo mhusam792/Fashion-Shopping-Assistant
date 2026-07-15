@@ -1,3 +1,4 @@
+# parser.py
 from langchain_ollama import ChatOllama
 
 from src.ecommerce_assistant.retrieval.prompts import SEARCH_FILTER_PROMPT

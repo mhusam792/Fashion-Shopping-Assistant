@@ -1,3 +1,4 @@
+# service.py
 from src.ecommerce_assistant.retrieval.parser import parse_query
 from src.ecommerce_assistant.retrieval.retriever import PGVectorRetriever
 from src.ecommerce_assistant.retrieval.formatter import format_search_results
