@@ -1,6 +1,0 @@
-outs:
-- md5: d2dde17754bc68d176c9448e90729278.dir
-  size: 105555
-  nfiles: 2
-  hash: md5
-  path: mlruns
