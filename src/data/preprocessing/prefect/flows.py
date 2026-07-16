@@ -1,11 +1,11 @@
 from prefect import flow
 
-from src.data_preprocessing.etl.extract import (
+from src.data.preprocessing.etl.extract import (
     load_dataset,
 )
-from src.data_preprocessing.etl.config import load_config
-from src.data_preprocessing.etl.load import save_dataset
-from src.data_preprocessing.prefect.tasks import (
+from src.data.preprocessing.etl.config import load_config
+from src.data.preprocessing.etl.load import save_dataset
+from src.data.preprocessing.prefect.tasks import (
     drop_empty_rows,
     drop_duplicate_rows,
     convert_sku_to_str,
@@ -22,12 +22,6 @@ from src.data_preprocessing.prefect.tasks import (
 
 from typing import Optional, Literal
 from pathlib import Path
-
-import os
-from dotenv import load_dotenv
-
-# ENV_FILE_PATH = "../../.env"
-load_dotenv()
 
 
 @flow

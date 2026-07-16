@@ -2,11 +2,11 @@ import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urlparse, parse_qs, unquote
 
-from src.data_preprocessing.etl.config import load_config
+from src.data.preprocessing.etl.config import load_config
 from pathlib import Path
 import re
 
-config = load_config(Path("src/data_preprocessing/configs/config.yml"))
+config = load_config(Path("config/config.data_preprocessing.yml"))
 
 # Reuse the same TCP connection
 session = requests.Session()

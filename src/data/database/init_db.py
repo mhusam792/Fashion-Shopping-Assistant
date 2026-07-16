@@ -1,9 +1,9 @@
 from sqlalchemy import text
 from sqlmodel import SQLModel
 
-from src.database.session import engine
+from src.data.database.session import engine
 
-from src.database.models import Product, ProductEmbedding  # noqa: F401
+from src.data.database.models import Product, ProductEmbedding  # noqa: F401
 
 
 def init_db() -> None:

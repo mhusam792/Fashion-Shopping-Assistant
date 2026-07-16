@@ -12,10 +12,14 @@ TOOLS = [
 ]
 
 MODELS = ["phi4-mini:latest", "qwen3:1.7b", "llama3.1:8b", "qwen3:8b"]
+BASE_URL = "http://host.docker.internal:11434"
+
 MODEL = MODELS[-1]
 llm = ChatOllama(
     model=MODEL,
     temperature=0,
+    base_url=BASE_URL
+
 ).bind_tools(TOOLS)
 
 

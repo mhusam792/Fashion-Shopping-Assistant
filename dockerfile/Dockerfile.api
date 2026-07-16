@@ -2,7 +2,10 @@ FROM ecommerce-base:latest
 
 WORKDIR /app
 
-COPY . .
+COPY src/api ./src/api
+COPY src/ecommerce_assistant ./src/ecommerce_assistant
+COPY src/data ./src/data
+COPY config ./config
 
 EXPOSE 8000
 

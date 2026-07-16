@@ -1,5 +1,5 @@
 # formatter.py
-from src.database.models import Product
+from src.data.database.models import Product
 from src.ecommerce_assistant.retrieval.schemas import ProductSearchFilter
 
 

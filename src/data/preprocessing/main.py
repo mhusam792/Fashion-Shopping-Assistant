@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from src.data_preprocessing.prefect.flows import preprocess_data
+from src.data.preprocessing.prefect.flows import preprocess_data
 
 
 def parse_args():
@@ -10,7 +10,7 @@ def parse_args():
     parser.add_argument(
         "--config",
         type=Path,
-        default=Path("src/data_preprocessing/configs/config.yml"),
+        default=Path("config/config.data_preprocessing.yml"),
         help="Path to YAML config file",
     )
 

@@ -6,6 +6,7 @@ ENV PYTHONUNBUFFERED=1
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y \
+    bash \
     curl \
     git \
     build-essential \
@@ -23,7 +24,4 @@ RUN uv sync --frozen --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"
 
-# Install/upgrade Gradio in a separate cached layer
-RUN uv pip install --upgrade gradio
-
-CMD ["python"]
+CMD ["/bin/bash"]

@@ -3,9 +3,9 @@ from typing import Literal
 
 import pandas as pd
 
-from src.database.init_db import init_db
-from src.database.session import engine
-from src.database.models import Product
+from src.data.database.init_db import init_db
+from src.data.database.session import engine
+from src.data.database.models import Product
 
 from sqlmodel import Session
 

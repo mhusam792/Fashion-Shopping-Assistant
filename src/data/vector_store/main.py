@@ -1,6 +1,6 @@
 import argparse
 
-from src.ecommerce_assistant.pg_vector_store.prefect.flows import (
+from src.data.vector_store.prefect.flows import (
     build_product_embeddings_flow,
 )
 

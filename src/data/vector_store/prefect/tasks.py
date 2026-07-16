@@ -3,7 +3,7 @@ from prefect.cache_policies import NO_CACHE
 
 from sqlmodel import Session
 
-from src.ecommerce_assistant.pg_vector_store.embedding_pipeline import (
+from src.data.vector_store.embedding_pipeline import (
     load_products,
     build_embeddings,
     save_embeddings,
@@ -11,7 +11,7 @@ from src.ecommerce_assistant.pg_vector_store.embedding_pipeline import (
     build_documents_text,
 )
 
-from src.ecommerce_assistant.pg_vector_store.embedding_model import (
+from src.data.vector_store.embedding_model import (
     load_embedding_model,
 )
 
@@ -58,10 +58,12 @@ def save_embeddings_task(
     products,
     embeddings,
     texts,
+    embedding_model
 ):
     save_embeddings(
         session=session,
         products=products,
         embeddings=embeddings,
         texts=texts,
+        embedding_model=embedding_model
     )

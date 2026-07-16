@@ -2,19 +2,17 @@
 from sqlmodel import Session, select
 from sqlalchemy import delete
 
-from src.database.models import Product, ProductEmbedding
+from src.data.database.models import Product, ProductEmbedding
 
-from src.ecommerce_assistant.pg_vector_store.document_formatter import build_document_text
+from src.data.vector_store.document_formatter import build_document_text
 
 
 from tqdm import tqdm
 
-MODEL = "BAAI/bge-small-en-v1.5"
-DEVICE = "cuda"
-
 
 def load_products(session: Session) -> list[Product]:
     return session.exec(select(Product)).all()
+
 
 def build_documents_text(products):
     return [build_document_text(product) for product in products]
@@ -50,6 +48,7 @@ def build_embeddings(
 
     return embeddings
 
+
 def delete_embeddings(session: Session):
     session.exec(delete(ProductEmbedding))
     session.commit()
@@ -60,6 +59,7 @@ def save_embeddings(
     products: list[Product],
     embeddings: list[list[float]],
     texts: list[str],
+    embedding_model: str,
 ):
     if not (len(products) == len(embeddings) == len(texts)):
         raise ValueError("products, embeddings and texts must have the same length.")
@@ -76,7 +76,7 @@ def save_embeddings(
                 product_id=product.id,
                 chunk_text=text,
                 embedding=embedding,
-                embedding_model=MODEL,
+                embedding_model=embedding_model,
             )
         )
 

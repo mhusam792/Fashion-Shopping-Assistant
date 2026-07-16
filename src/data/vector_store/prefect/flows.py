@@ -1,9 +1,9 @@
 from prefect import flow
 from sqlmodel import Session
 
-from src.database.session import engine
+from src.data.database.session import engine
 
-from src.ecommerce_assistant.pg_vector_store.prefect.tasks import (
+from src.data.vector_store.prefect.tasks import (
     load_embedding_model_task,
     load_products_task,
     build_document_texts_task,
@@ -45,4 +45,5 @@ def build_product_embeddings_flow(
             products=products,
             embeddings=embeddings,
             texts=texts,
+            embedding_model=embedding_model
         )

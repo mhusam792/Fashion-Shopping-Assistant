@@ -1,0 +1,11 @@
+FROM ecommerce-base:latest
+
+WORKDIR /app
+
+COPY /data ./app/data
+COPY /config ./app/config
+COPY /src/data/database ./app/src/data/database
+COPY /src/data/preprocessing ./app/src/data/preprocessing
+COPY /src/data/vector_store ./app/src/data/vector_store
+
+CMD ["python", "-m", "src.data_preprocessing.main"]

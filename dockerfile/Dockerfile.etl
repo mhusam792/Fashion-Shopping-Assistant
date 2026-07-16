@@ -1,7 +1,0 @@
-FROM ecommerce-base:latest
-
-WORKDIR /app
-
-COPY . .
-
-CMD ["python", "-m", "src.data_preprocessing.main"]

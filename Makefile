@@ -17,7 +17,7 @@ with_url_validation:
 
 
 build_vector_db:
-	python -m src.ecommerce_assistant.vectorstore.main \
+	python -m src.data.vector_store.main \
 		--device 'cuda'\
 		--data-file-path data/processed/final_curated_data.pkl \
 		--data-file-type 'pkl' \
@@ -27,19 +27,17 @@ build_vector_db:
 		
 
 load_to_pgadmin:
-	python -m src.data_preprocessing.main \
+	python -m src.data.preprocessing.main \
 		--data-file-path data/processed/final_curated_data.pkl\
 		--read-data-file-type 'pkl'\
-		--save-data-file-type 'pkl'\
-		--output-path data/test/v1.pkl
-
+		--save-data-file-type 'sql'
 
 # psql -U mohamedhussam -d vector_tutorial_db
 # DROP SCHEMA public CASCADE;
 # CREATE SCHEMA public;
 
 build_embedding_vector:
-	python -m src.ecommerce_assistant.pg_vector_store.main \
+	python -m src.data.vector_store.main \
 		--embedding-model "BAAI/bge-small-en-v1.5" \
 		--device cuda \
 		--batch-size 256 \

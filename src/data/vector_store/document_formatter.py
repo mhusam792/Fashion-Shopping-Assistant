@@ -4,7 +4,7 @@ import re
 
 import pandas as pd
 
-from src.database.models import Product
+from src.data.database.models import Product
 
 
 def clean_text(text: str) -> str:

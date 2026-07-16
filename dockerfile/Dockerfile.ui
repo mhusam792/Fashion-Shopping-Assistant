@@ -1,8 +1,10 @@
 FROM ecommerce-base:latest
 
+RUN uv pip install --upgrade "gradio==5.50.0"
+
 WORKDIR /app
 
-COPY . .
+COPY src/ui ./src/ui
 
 EXPOSE 7860
 

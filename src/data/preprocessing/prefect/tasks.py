@@ -1,17 +1,17 @@
 from prefect import task
 import pandas as pd
 
-from src.data_preprocessing.etl.load import load_dataframe_to_postgres
+from src.data.preprocessing.etl.load import load_dataframe_to_postgres
 
 from concurrent.futures import ThreadPoolExecutor
 
-from src.data_preprocessing.etl.transform.basic_transform import (
+from src.data.preprocessing.etl.transform.basic_transform import (
     parse_price,
     parse_images,
     normalize_sizes,
     extract_product_code,
 )
-from src.data_preprocessing.etl.transform.url_validator_transform import (
+from src.data.preprocessing.etl.transform.url_validator_transform import (
     compare_url_name_color,
     is_active_product,
 )
